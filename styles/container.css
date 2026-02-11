@@ -1,159 +1,154 @@
+@import url('./responsive.css');
+
 .container {
-    width: 100%;
-    padding-inline: 1rem;
+    width: min(980px, 100%);
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.head {
+    position: relative;
+    background-image: radial-gradient(circle 490.7px at 3.1% 21.8%,
+            rgba(82, 6, 135, 1) 0%, rgba(22, 1, 34, 1) 100.3%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+}
+
+.head h2 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.head #add {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: rgb(82, 6, 135);
+    cursor: pointer;
+}
+
+.tasks {
+    background-image: linear-gradient(90deg, #e3ffe7 0%, #d9e7ff 100%);
+    padding: 14px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+
     display: flex;
     flex-direction: column;
+    gap: 14px;
+}
 
-    .head {
-        position: relative;
-        background-image: radial-gradient(circle 490.7px at 3.1% 21.8%, rgba(82, 6, 135, 1) 0%, rgba(22, 1, 34, 1) 100.3%);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-direction: row;
-        padding: 12px 20px;
-        margin: 5rem 5rem 0 5rem;
-        border-radius: 5px;
-        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-        flex-wrap: wrap;
+.tasks .task {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
 
-        h2 {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            margin: 0;
-            color: aliceblue;
-        }
+    border-radius: 22px;
+    background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, .12);
+}
 
-        i {
-            margin-left: auto;
-            border-radius: 50%;
-            padding: 8px 8.7px;
-            color: radial-gradient(circle 490.7px at 3.1% 21.8%, rgba(82, 6, 135, 1) 0%, rgba(22, 1, 34, 1) 100.3%);
-            background-color: aliceblue;
-            cursor: pointer;
-        }
-    }
+.tasks .task .taskHead {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 
-    .tasks {
-        position: relative;
-        background-image: linear-gradient(90deg, #e3ffe7 0%, #d9e7ff 100%);
-        display: flex;
-        align-items: center;
-        flex-direction: row;
-        padding: 10px 20px;
-        margin: 0 5rem 1rem 5rem;
-        border-radius: 5px;
-        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-        flex-wrap: wrap;
+.tasks .task .taskHead .info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    min-width: 0;
+}
 
-        .task {
-            width: 100%;
-            background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
-            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-            min-height: 100px;
-            padding: 4px 0;
-            display: flex;
-            align-items: center;
-            border-radius: 25px;
-            margin-bottom: 1rem;
+.tasks .task .taskHead .info>p {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+    color: #0b0a0a;
 
-            .taskHead {
-                width: 100%;
-                display: flex;
-                flex-direction: row-reverse;
-                justify-content: space-between;
-                align-items: center;
-                padding: 0 1rem;
-                flex-wrap: wrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
-                .info {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: flex-end;
-                    gap: 0.2rem;
-                    flex-wrap: wrap;
+.tasks .task .taskHead .info .date {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
 
-                    p {
-                        font-size: large;
-                        font-weight: 700;
-                        color: rgb(11, 10, 10);
-                    }
+.tasks .task .taskHead .info .date p {
+    margin: 0;
+    font-size: .9rem;
+    color: #5e5e5e;
+    font-style: italic;
+}
 
-                    .date {
-                        display: flex;
-                        flex-direction: row;
-                        align-items: flex-end;
-                        gap: 0.5rem;
-                        flex-wrap: wrap;
+.tasks .task .taskHead .icons {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 10px;
+    flex: 0 0 auto;
+}
 
-                        p {
-                            font-size: small;
-                            font-weight: 400;
-                            color: rgb(94, 94, 94);
-                            font-style: italic;
-                        }
-                    }
-                }
+.tasks .task .taskHead .icons i {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+}
 
-                .icons {
-                    display: flex;
-                    flex-wrap: wrap;
-                    flex-direction: row-reverse;
-                    justify-content: space-between;
-                    width: 15%;
-                    padding-left: 1rem;
+#icon1 {
+    background: red;
+}
 
-                    i {
-                        color: #cfd9df;
-                    }
+#icon2 {
+    background: green;
+}
 
-                    #icon1 {
-                        background: red;
-                        padding: 10px 10px;
-                        border-radius: 50%;
-                        cursor: pointer;
-                    }
+#icon3 {
+    background: blue;
+}
 
-                    #icon2 {
-                        background: green;
-                        padding: 10px 10px;
-                        border-radius: 50%;
-                        cursor: pointer;
-                    }
+#icon4 {
+    background: rgb(129, 27, 27);
+}
 
-                    #icon3 {
-                        background: blue;
-                        padding: 10px 10px;
-                        border-radius: 50%;
-                        cursor: pointer;
-                    }
+.tasks .task.done {
+    color: #fff;
+    background-image: linear-gradient(to right, #348F50 0%, #56B4D3 51%, #348F50 100%);
+    background-size: 200% auto;
+}
 
-                    #icon4 {
-                        background: rgb(129, 27, 27);
-                        padding: 10px 11px;
-                        border-radius: 50%;
-                        cursor: pointer;
-                    }
-                }
-            }
-        }
-
-        .done {
-            background-size: 200% auto;
-            color: #fff;
-            background-image: linear-gradient(to right, #348F50 0%, #56B4D3 51%, #348F50 100%);
-        }
-
-        .task:hover {
-            transition: 0.5s;
-            margin: 7.5px;
-            border-radius: 15px;
-            text-decoration: none;
-            text-align: center;
-            background-position: right center;
-            box-shadow: 0 0 20px linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
-        }
-    }
-
+.tasks .task:hover {
+    transition: .2s ease;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 26px rgba(0, 0, 0, .16);
+    background-position: right center;
 }
